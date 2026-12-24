@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio content
+- All portfolio copy (profile, case studies, experience, skills) lives in `src/content/portfolio.ts`; pages only render it. Why: one place to update facts, and no invented numbers scattered in pages.
