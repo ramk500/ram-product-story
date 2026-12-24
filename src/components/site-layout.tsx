@@ -66,14 +66,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 export function Section({
   title,
   eyebrow,
+  id,
   children,
 }: {
   title?: string;
   eyebrow?: string;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-5xl px-5 py-14">
+    <section id={id} className="mx-auto max-w-5xl scroll-mt-24 px-5 py-14">
       {eyebrow ? (
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
       ) : null}

@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Portfolio content
-- All portfolio copy (profile, case studies, experience, skills) lives in `src/content/portfolio.ts`; pages only render it. Why: one place to update facts, and no invented numbers scattered in pages.
+- All portfolio copy (profile, case studies, experience, skills) lives in `src/content/` (one file per body of content); pages only render it. Why: one place to update facts, and no invented numbers scattered in pages.

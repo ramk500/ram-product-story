@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CaseStudyCard } from "@/components/case-study-card";
+import { CaseStudyCard, ElicitFeatureCard } from "@/components/case-study-card";
 import { Section, Tag } from "@/components/site-layout";
 import { Button } from "@/components/ui/button";
 import { caseStudies, process, profile, skillGroups, stats } from "@/content/portfolio";
@@ -71,7 +71,11 @@ function Index() {
         </dl>
       </section>
 
-      <Section eyebrow="Selected work" title="Case studies">
+      <Section eyebrow="Product thinking" title="Featured case study">
+        <ElicitFeatureCard />
+      </Section>
+
+      <Section eyebrow="Experience" title="Products I have taken to market">
         <div className="grid gap-5 sm:grid-cols-2">
           {caseStudies.map((study) => (
             <CaseStudyCard key={study.slug} study={study} />

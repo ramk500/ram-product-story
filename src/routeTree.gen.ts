@@ -16,6 +16,8 @@ import { Route as ProductBriefRouteImport } from './routes/product-brief'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as WorkElicitIndexRouteImport } from './routes/work.elicit.index'
+import { Route as WorkElicitPrdRouteImport } from './routes/work.elicit.prd'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,16 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkElicitIndexRoute = WorkElicitIndexRouteImport.update({
+  id: '/work/elicit/',
+  path: '/work/elicit/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkElicitPrdRoute = WorkElicitPrdRouteImport.update({
+  id: '/work/elicit/prd',
+  path: '/work/elicit/prd',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +73,8 @@ export interface FileRoutesByFullPath {
   '/resume': typeof ResumeRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
+  '/work/elicit/prd': typeof WorkElicitPrdRoute
+  '/work/elicit/': typeof WorkElicitIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +84,8 @@ export interface FileRoutesByTo {
   '/resume': typeof ResumeRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
+  '/work/elicit/prd': typeof WorkElicitPrdRoute
+  '/work/elicit': typeof WorkElicitIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +96,8 @@ export interface FileRoutesById {
   '/resume': typeof ResumeRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
+  '/work/elicit/prd': typeof WorkElicitPrdRoute
+  '/work/elicit/': typeof WorkElicitIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +109,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/work/$slug'
     | '/work/'
+    | '/work/elicit/prd'
+    | '/work/elicit/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +120,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/work/$slug'
     | '/work'
+    | '/work/elicit/prd'
+    | '/work/elicit'
   id:
     | '__root__'
     | '/'
@@ -109,6 +131,8 @@ export interface FileRouteTypes {
     | '/resume'
     | '/work/$slug'
     | '/work/'
+    | '/work/elicit/prd'
+    | '/work/elicit/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +143,8 @@ export interface RootRouteChildren {
   ResumeRoute: typeof ResumeRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
+  WorkElicitPrdRoute: typeof WorkElicitPrdRoute
+  WorkElicitIndexRoute: typeof WorkElicitIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/elicit/': {
+      id: '/work/elicit/'
+      path: '/work/elicit'
+      fullPath: '/work/elicit/'
+      preLoaderRoute: typeof WorkElicitIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/elicit/prd': {
+      id: '/work/elicit/prd'
+      path: '/work/elicit/prd'
+      fullPath: '/work/elicit/prd'
+      preLoaderRoute: typeof WorkElicitPrdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +223,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResumeRoute: ResumeRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
+  WorkElicitPrdRoute: WorkElicitPrdRoute,
+  WorkElicitIndexRoute: WorkElicitIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
