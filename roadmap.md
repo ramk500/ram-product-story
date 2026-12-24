@@ -1,3 +1,6 @@
 # Roadmap
-- [ ] Real-product PM case studies (with PRD and other PM artefacts), shown above the CV work — waiting on Ram's answers about products, depth and angle
+- [ ] Elicit case study (first real-product study, follows Ram's brief)
+  - [x] Stage 1 discovery presented in chat
+  - [ ] Ram picks the problem — waiting on Ram
+  - [ ] Stage 2: full case study, PRD, flows, metrics, and its page above the CV work
 - [ ] How much of the AI tool to show — waiting on Ram
